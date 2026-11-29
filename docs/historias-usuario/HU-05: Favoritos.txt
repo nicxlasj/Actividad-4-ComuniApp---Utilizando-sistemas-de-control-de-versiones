@@ -1,0 +1,2 @@
+Como usuario de la comunidad, quiero marcar emprendimientos como favoritos, para volver a ellos fácilmente.
+Criterios de aceptación: puedo marcar y desmarcar un favorito, y existe una vista que lista solo mis favoritos.
