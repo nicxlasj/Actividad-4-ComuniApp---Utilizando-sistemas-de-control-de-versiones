@@ -1,0 +1,2 @@
+Como usuario de la comunidad, quiero ver la página de detalle de un emprendimiento con su descripción y datos de contacto, para decidir si lo contacto.
+Criterios de aceptación: al hacer clic en un emprendimiento se abre su detalle, y hay un botón para volver al listado.
