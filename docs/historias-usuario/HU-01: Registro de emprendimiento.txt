@@ -1,0 +1,2 @@
+Como emprendedor local, quiero registrar mi emprendimiento con nombre, descripción, categoría y contacto, para que la comunidad pueda encontrarme.
+Criterios de aceptación: el formulario valida los campos obligatorios y, al guardar, el emprendimiento aparece en el listado.
