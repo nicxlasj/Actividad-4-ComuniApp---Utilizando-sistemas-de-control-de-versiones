@@ -1,0 +1,2 @@
+Como usuario de la comunidad, quiero buscar un emprendimiento escribiendo su nombre, para llegar directo al que me interesa.
+Criterios de aceptación: la búsqueda no distingue mayúsculas de minúsculas y, si no hay resultados, muestra un mensaje claro.
