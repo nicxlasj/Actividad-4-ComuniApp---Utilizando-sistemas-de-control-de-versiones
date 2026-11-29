@@ -1,0 +1,2 @@
+Como usuario de la comunidad, quiero filtrar los emprendimientos por categoría (comida, servicios, artesanías, etc.), para encontrar rápido lo que necesito.
+Criterios de aceptación: al elegir una categoría solo se muestran sus emprendimientos, y hay una opción para quitar el filtro.
