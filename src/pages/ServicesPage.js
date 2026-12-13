@@ -4,9 +4,7 @@ import { Link } from 'react-router-dom';
 import ServiceCard from '../components/ServiceCard';
 
 function ServicesPage() {
-  const [localidadesOpen, setLocalidadesOpen] = useState(false);
-  const [categoriasOpen, setCategoriasOpen] = useState(false);
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
     const [items, setItems] = useState([]);
     useEffect(()=> {
       const unsub = getItems(setItems);
@@ -71,27 +69,9 @@ function ServicesPage() {
     'Educación'
   ];
 
-  function toggleDropdown(field) {
-    if (field === 'localidades') {
-      setLocalidadesOpen(!localidadesOpen);
-      setCategoriasOpen(false);
-      setUserMenuOpen(false);
-    } else if (field === 'categorias') {
-      setCategoriasOpen(!categoriasOpen);
-      setLocalidadesOpen(false);
-      setUserMenuOpen(false);
-    } else {
-      setUserMenuOpen(!userMenuOpen);
-      setLocalidadesOpen(false);
-      setCategoriasOpen(false);
-    }
-  }
+  const toggleDropdown = (name) => setOpenMenu((current) => (current === name ? null : name));
 
-  function closeDropdowns() {
-    setLocalidadesOpen(false);
-    setCategoriasOpen(false);
-    setUserMenuOpen(false);
-  }
+  const closeDropdowns = () => setOpenMenu(null);
 
   return (
     <>
@@ -106,7 +86,7 @@ function ServicesPage() {
                   Localidades
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
-                {localidadesOpen && (
+                {openMenu === 'localidades' && (
                   <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-40 z-50">
                     {localidades.map((localidad) => (
                       <li key={localidad}><a href="/" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{localidad}</a></li>
@@ -119,7 +99,7 @@ function ServicesPage() {
                   Categorías
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
-                {categoriasOpen && (
+                {openMenu === 'categorias' && (
                   <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-40 z-50">
                     {categorias.map((categoria) => (
                       <li key={categoria}><a href="/" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{categoria}</a></li>
@@ -146,7 +126,7 @@ function ServicesPage() {
               <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
             <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Usuario" className="w-10 h-10 rounded-full border-2 border-blue-500" />
-            {userMenuOpen && (
+            {openMenu === 'userMenu' && (
               <ul className="absolute top-full right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-48 z-50">
                 {userMenuOptions.map((option) => (
                   <li key={option}>
