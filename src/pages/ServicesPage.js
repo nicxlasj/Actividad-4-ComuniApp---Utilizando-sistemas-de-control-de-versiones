@@ -1,17 +1,14 @@
 import { useState, useEffect } from 'react';
 import { getItems } from '../services/servicesService';
-import { Link } from 'react-router-dom';
 import ServiceCard from '../components/ServiceCard';
-import Dropdown from '../components/Dropdown';
-import { localidades, categorias, userMenuOptions } from '../constants/menuOptions';
+import Navbar from '../components/Navbar';
 
 function ServicesPage() {
-  const [openMenu, setOpenMenu] = useState(null);
-    const [items, setItems] = useState([]);
-    useEffect(()=> {
-      const unsub = getItems(setItems);
-      return () => unsub();
-    }, []);
+  const [items, setItems] = useState([]);
+  useEffect(()=> {
+    const unsub = getItems(setItems);
+    return () => unsub();
+  }, []);
 
   const featuredServices = [
     {
@@ -46,69 +43,12 @@ function ServicesPage() {
     }
   ];
 
-  const toggleDropdown = (name) => setOpenMenu((current) => (current === name ? null : name));
-
-  const closeDropdowns = () => setOpenMenu(null);
-
   return (
     <>
-      <nav className="bg-white shadow-md px-6 py-4">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-8">
-            <span className="text-2xl font-bold text-blue-600">ComuniApp</span>
-            <ul className="flex gap-6 text-gray-600 relative">
-              <li><a href="/" className="hover:text-blue-600 transition">Inicio</a></li>
-              <Dropdown
-                name="localidades"
-                label="Localidades"
-                options={localidades}
-                isOpen={openMenu === 'localidades'}
-                onToggle={toggleDropdown}
-                onBlur={closeDropdowns}
-              />
-              <Dropdown
-                name="categorias"
-                label="Categorías"
-                options={categorias}
-                isOpen={openMenu === 'categorias'}
-                onToggle={toggleDropdown}
-                onBlur={closeDropdowns}
-              />
-              <li><a href="/" className="hover:text-blue-600 transition">Contacto</a></li>
-            </ul>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Buscar servicios..."
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-64"
-              />
-              <svg className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-              </svg>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 relative">
-            <button onClick={() => toggleDropdown('userMenu')} onBlur={() => setTimeout(closeDropdowns, 150)} className="flex items-center gap-2 hover:bg-gray-100 p-2 -m-2 rounded-lg transition">
-              <span className="text-gray-700 font-medium">Juan Pérez</span>
-              <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" alt="Usuario" className="w-10 h-10 rounded-full border-2 border-blue-500" />
-            {openMenu === 'userMenu' && (
-              <ul className="absolute top-full right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-48 z-50">
-                {userMenuOptions.map((option) => (
-                  <li key={option}>
-                    {option === 'Publicar un servicio' ? (
-                        <Link to="/save-service" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{option}</Link>
-                    ) : (
-                      <a href="/" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{option}</a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      </nav>
+      <Navbar
+        userName="Juan Pérez"
+        userAvatar="https://api.dicebear.com/7.x/avataaars/svg?seed=Juan"
+      />
 
       <main className="max-w-6xl mx-auto px-6 py-12">
         <div className="flex flex-col gap-6">
