@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { getItems } from '../services/servicesService';
 import { Link } from 'react-router-dom';
 import ServiceCard from '../components/ServiceCard';
+import Dropdown from '../components/Dropdown';
+import { localidades, categorias, userMenuOptions } from '../constants/menuOptions';
 
 function ServicesPage() {
   const [openMenu, setOpenMenu] = useState(null);
@@ -44,31 +46,6 @@ function ServicesPage() {
     }
   ];
 
-  const userMenuOptions = [
-    'Publicar un servicio',
-    'Mis servicios',
-    'Configuración',
-    'Cerrar sesión'
-  ];
-
-  const localidades = [
-    'Ciudadela Colsubsidio',
-    'Gran Granada',
-    'Morato',
-    'Chico Alto',
-    'Cedritos'
-  ];
-
-  const categorias = [
-    'Negocios',
-    'Tecnología',
-    'Marketing',
-    'Gestión',
-    'Finanzas',
-    'Salud',
-    'Educación'
-  ];
-
   const toggleDropdown = (name) => setOpenMenu((current) => (current === name ? null : name));
 
   const closeDropdowns = () => setOpenMenu(null);
@@ -81,32 +58,22 @@ function ServicesPage() {
             <span className="text-2xl font-bold text-blue-600">ComuniApp</span>
             <ul className="flex gap-6 text-gray-600 relative">
               <li><a href="/" className="hover:text-blue-600 transition">Inicio</a></li>
-              <li>
-                <button onClick={() => toggleDropdown('localidades')} onBlur={closeDropdowns} className="hover:text-blue-600 transition flex items-center gap-1">
-                  Localidades
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                {openMenu === 'localidades' && (
-                  <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-40 z-50">
-                    {localidades.map((localidad) => (
-                      <li key={localidad}><a href="/" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{localidad}</a></li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-              <li>
-                <button onClick={() => toggleDropdown('categorias')} onBlur={closeDropdowns} className="hover:text-blue-600 transition flex items-center gap-1">
-                  Categorías
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                {openMenu === 'categorias' && (
-                  <ul className="absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-40 z-50">
-                    {categorias.map((categoria) => (
-                      <li key={categoria}><a href="/" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{categoria}</a></li>
-                    ))}
-                  </ul>
-                )}
-              </li>
+              <Dropdown
+                name="localidades"
+                label="Localidades"
+                options={localidades}
+                isOpen={openMenu === 'localidades'}
+                onToggle={toggleDropdown}
+                onBlur={closeDropdowns}
+              />
+              <Dropdown
+                name="categorias"
+                label="Categorías"
+                options={categorias}
+                isOpen={openMenu === 'categorias'}
+                onToggle={toggleDropdown}
+                onBlur={closeDropdowns}
+              />
               <li><a href="/" className="hover:text-blue-600 transition">Contacto</a></li>
             </ul>
             <div className="relative">
