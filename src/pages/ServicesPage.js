@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getItems } from '../services/servicesService';
 import { Link } from 'react-router-dom';
+import ServiceCard from '../components/ServiceCard';
 
 function ServicesPage() {
   const [localidadesOpen, setLocalidadesOpen] = useState(false);
@@ -11,6 +12,39 @@ function ServicesPage() {
       const unsub = getItems(setItems);
       return () => unsub();
     }, []);
+
+  const featuredServices = [
+    {
+      image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop',
+      title: 'Consultoría Empresarial',
+      category: 'Negocios',
+      description: 'Ofrecemos asesoramiento especializado para optimizar tus procesos internos, aumentar la productividad y mejorar la rentabilidad de tu empresa. Nuestro equipo de expertos analyze cada aspecto de tu negocio para proporcionar soluciones personalizadas.'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=300&fit=crop',
+      title: 'Desarrollo de Software',
+      category: 'Tecnología',
+      description: 'Creamos soluciones tecnológicas a medida para memenuhi tus necesidades específicas. Desde aplicaciones móviles hasta sistemas empresariales complejos, nuestro equipo de desarrolladores utiliza las últimas tecnologías para entregar productos de alta calidad.'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop',
+      title: 'Marketing Digital',
+      category: 'Marketing',
+      description: 'Potencia tu presencia en línea con estrategias de marketing digital efectivas. Gestionamos redes sociales, campañas publicitarias, SEO y contenido para aumentar tu alcance y convertir visitantes en clientes faithfuls de tu marca.'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop',
+      title: 'Gestión de Proyectos',
+      category: 'Gestión',
+      description: 'Implementamos metodologías ágiles y tradicionales para asegurar que tus proyectos se entreguen a tiempo y dentro del presupuesto. Coordinamos equipos, recursos y plazos para lograr resultados excepcionales en cada iniciativa.'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop',
+      title: 'Contabilidad y Finanzas',
+      category: 'Finanzas',
+      description: 'Servicios contables completos para mantener tus finanzas en orden. Manejamos contabilidad, declaraciones de impuestos, nóminas y análisis financiero para que puedas enfocarte en hacer crecer tu negocio con tranquilidad.'
+    }
+  ];
 
   const userMenuOptions = [
     'Publicar un servicio',
@@ -131,72 +165,23 @@ function ServicesPage() {
 
       <main className="max-w-6xl mx-auto px-6 py-12">
         <div className="flex flex-col gap-6">
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
-            <div className="w-72 h-full flex-shrink-0">
-              <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop" alt="Consultoría Empresarial" className="w-full h-full object-cover cursor-pointer" />
-            </div>
-            <div className="p-6 flex flex-col justify-center">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>Consultoría Empresarial</strong></h2>
-              <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">Negocios</span>
-              <p className="text-gray-600 leading-relaxed">Ofrecemos asesoramiento especializado para optimizar tus procesos internos, aumentar la productividad y mejorar la rentabilidad de tu empresa. Nuestro equipo de expertos analyze cada aspecto de tu negocio para proporcionar soluciones personalizadas.</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
-            <div className="w-72 h-fukk flex-shrink-0">
-              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=300&fit=crop" alt="Desarrollo de Software" className="w-full h-full object-cover cursor-pointer" />
-            </div>
-            <div className="p-6 flex flex-col justify-center">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>Desarrollo de Software</strong></h2>
-              <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">Tecnología</span>
-              <p className="text-gray-600 leading-relaxed">Creamos soluciones tecnológicas a medida para memenuhi tus necesidades específicas. Desde aplicaciones móviles hasta sistemas empresariales complejos, nuestro equipo de desarrolladores utiliza las últimas tecnologías para entregar productos de alta calidad.</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
-            <div className="w-72 h-full flex-shrink-0">
-              <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop" alt="Marketing Digital" className="w-full h-full object-cover cursor-pointer" />
-            </div>
-            <div className="p-6 flex flex-col justify-center">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>Marketing Digital</strong></h2>
-              <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">Marketing</span>
-              <p className="text-gray-600 leading-relaxed">Potencia tu presencia en línea con estrategias de marketing digital efectivas. Gestionamos redes sociales, campañas publicitarias, SEO y contenido para aumentar tu alcance y convertir visitantes en clientes faithfuls de tu marca.</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
-            <div className="w-72 h-full flex-shrink-0">
-              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" alt="Gestión de Proyectos" className="w-full h-full object-cover cursor-pointer" />
-            </div>
-            <div className="p-6 flex flex-col justify-center">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>Gestión de Proyectos</strong></h2>
-              <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">Gestión</span>
-              <p className="text-gray-600 leading-relaxed">Implementamos metodologías ágiles y tradicionales para asegurar que tus proyectos se entreguen a tiempo y dentro del presupuesto. Coordinamos equipos, recursos y plazos para lograr resultados excepcionales en cada iniciativa.</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
-            <div className="w-72 h-full flex-shrink-0">
-              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop" alt="Contabilidad y Finanzas" className="w-full h-full object-cover cursor-pointer" />
-            </div>
-            <div className="p-6 flex flex-col justify-center">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>Contabilidad y Finanzas</strong></h2>
-              <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">Finanzas</span>
-              <p className="text-gray-600 leading-relaxed">Servicios contables completos para mantener tus finanzas en orden. Manejamos contabilidad, declaraciones de impuestos, nóminas y análisis financiero para que puedas enfocarte en hacer crecer tu negocio con tranquilidad.</p>
-            </div>
-          </div>
+          {featuredServices.map((service) => (
+            <ServiceCard
+              image={service.image}
+              title={service.title}
+              category={service.category}
+              description={service.description}
+            />
+          ))}
           <div>
             {items.map(item=> (
-              <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
-                <div className="w-72 h-full flex-shrink-0">
-                  <img src={item.img_ser} alt="Contabilidad y Finanzas" className="w-full h-full object-cover cursor-pointer" />
-                </div>
-                <div className="p-6 flex flex-col justify-center">
-                  <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>{item.nom_ser}</strong></h2>
-                  <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">{item.ide_cat}</span>
-                  <p className="text-gray-600 leading-relaxed">{item.des_ser}</p>
-                </div>
-              </div>
+              <ServiceCard
+                image={item.img_ser}
+                title={item.nom_ser}
+                category={item.ide_cat}
+                description={item.des_ser}
+                alt="Contabilidad y Finanzas"
+              />
             ))}
           </div>
         </div>
